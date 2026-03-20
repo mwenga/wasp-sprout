@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wasp & Sprout</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+}
+header {
+  background: #2c3e50;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  background: #34495e;
+  padding: 10px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+}
+section {
+  padding: 20px;
+}
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #27ae60;
+  color: white;
+  cursor: pointer;
+}
+.menu-item {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+footer {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Wasp & Sprout</h1>
+  <p>Fresh Local Food in Nairobi</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#menu">Menu</a>
+  <a href="#order">Order</a>
+  <a href="#reserve">Reserve</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+  <h2>Welcome</h2>
+  <p>Enjoy fresh, organic meals made with local ingredients.</p>
+  <button onclick="scrollToSection('reserve')">Reserve a Table</button>
+  <button onclick="scrollToSection('order')">Order Online</button>
+</section>
+
+<section id="menu">
+  <h2>Menu</h2>
+  
+  <div class="menu-item">
+    <h3>Pancakes - KES 800</h3>
+    <p>Fluffy pancakes with honey</p>
+    <button onclick="addToCart('Pancakes', 800)">Add</button>
+  </div>
+
+  <div class="menu-item">
+    <h3>Avocado Toast - KES 650</h3>
+    <p>Fresh avocado on toasted bread</p>
+    <button onclick="addToCart('Avocado Toast', 650)">Add</button>
+  </div>
+
+  <div class="menu-item">
+    <h3>Coffee - KES 300</h3>
+    <p>Fresh brewed coffee</p>
+    <button onclick="addToCart('Coffee', 300)">Add</button>
+  </div>
+
+</section>
+
+<section id="order">
+  <h2>Order Online</h2>
+  <ul id="cart"></ul>
+  <p>Total: KES <span id="total">0</span></p>
+  <button onclick="checkout()">Place Order</button>
+</section>
+
+<section id="reserve">
+  <h2>Reserve a Table</h2>
+  <form onsubmit="submitReservation(event)">
+    <input type="text" placeholder="Name" required><br><br>
+    <input type="tel" placeholder="Phone" required><br><br>
+    <input type="date" required><br><br>
+    <input type="time" required><br><br>
+    <input type="number" placeholder="Guests" required><br><br>
+    <button type="submit">Book Now</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Phone: <a href="tel:+254700000000">+254700000000</a></p>
+  <p>Email: info@waspsprout.com</p>
+  <button onclick="openWhatsApp()">Chat on WhatsApp</button>
+</section>
+
+<footer>
+  <p>© 2026 Wasp & Sprout</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(item, price) {
+  cart.push(item);
+  total += price;
+  document.getElementById("cart").innerHTML += "<li>" + item + "</li>";
+  document.getElementById("total").innerText = total;
+}
+
+function checkout() {
+  if(cart.length === 0) {
+    alert("Cart is empty");
+    return;
+  }
+  alert("Order placed. Total: KES " + total);
+  cart = [];
+  total = 0;
+  document.getElementById("cart").innerHTML = "";
+  document.getElementById("total").innerText = "0";
+}
+
+function submitReservation(e) {
+  e.preventDefault();
+  alert("Reservation submitted. We will contact you.");
+}
+
+function openWhatsApp() {
+  window.open("https://wa.me/254700000000", "_blank");
+}
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({behavior: "smooth"});
+}
+</script>
+
+</body>
+</html>
